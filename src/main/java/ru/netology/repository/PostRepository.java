@@ -5,11 +5,12 @@ import ru.netology.model.Post;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
+import org.springframework.stereotype.Repository;
 
+@Repository
 public class PostRepository {
 
     private final Map<Long, Post> storage = new ConcurrentHashMap<>();
-
     private final AtomicLong counter = new AtomicLong(0);
 
     public List<Post> all() {
@@ -22,13 +23,11 @@ public class PostRepository {
 
     public Post save(Post post) {
         if (post.getId() == 0) {
-
             long id = counter.incrementAndGet();
             Post newPost = new Post(id, post.getContent());
             storage.put(id, newPost);
             return newPost;
         } else {
-
             if (storage.containsKey(post.getId())) {
                 storage.put(post.getId(), post);
                 return post;
